@@ -65,12 +65,15 @@
   }
   .brand b { display: block; font-family: Fraunces, serif; font-size: 15px; letter-spacing: -0.02em; line-height: 1.15; }
   .brand small { color: var(--muted); font-size: 12px; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex: none; }
   .top-cta {
-    text-decoration: none; background: var(--accent); color: var(--accent-ink);
+    text-decoration: none; color: var(--accent-ink);
     padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 580; white-space: nowrap;
   }
-  .top-cta:hover { background: var(--accent-2); }
-  .top-cta { background: var(--accent); }
+  .top-cta.watch { background: var(--accent); }
+  .top-cta.watch:hover { background: var(--accent-2); }
+  .top-cta.access { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+  .top-cta.access:hover { background: var(--gold); color: var(--deep); }
 
   .hero { padding: 44px 0 6px; text-align: left; }
   .kicker {
@@ -91,6 +94,7 @@
 
   /* Status / LIVE NOW card */
   .status {
+    scroll-margin-top: 80px;
     margin: 22px 0 8px; border-radius: 20px; padding: 20px;
     background: linear-gradient(135deg, var(--deep), var(--header)); color: var(--accent-ink);
     border: 1px solid var(--line);
@@ -183,6 +187,8 @@
     .session .time { width: 78px; }
     .session .time b { font-size: 17px; }
     .tzbar { top: 57px; }
+    .brand small { display: none; }
+    .top-cta { padding: 9px 11px; font-size: 13px; }
   }
 </style>
 </head>
@@ -193,7 +199,10 @@
       <span class="mark"><span>Y</span></span>
       <span><b>Sifu Yik</b><small>55-Hour AI Marathon</small></span>
     </a>
-    <a class="top-cta" href="https://yikchan.si" target="_blank" rel="noopener">Get Full Access</a>
+    <div class="top-actions">
+      <a class="top-cta watch" href="#statusCard">▶ Watch Live Now</a>
+      <a class="top-cta access" href="https://yikchan.si" target="_blank" rel="noopener">Get Full Access</a>
+    </div>
   </div>
 </header>
 
